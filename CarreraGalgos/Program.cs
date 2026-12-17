@@ -56,7 +56,7 @@ internal static class Program
     // Se espera la confirmación del usuario para comenzar la carrera
     private static bool ConfirmarLargada()
     {
-        Console.WriteLine("\nLos 10 galgos están listos. Presioná Enter para largar.");
+        Console.WriteLine("\nLos 10 galgos están seleccionados. Presioná Enter para arrancar la carrera.");
         if (Console.ReadLine() == null)
             return false;
         if (!Console.IsOutputRedirected)
@@ -94,7 +94,7 @@ internal static class Program
     // Muestra los 20 galgos originales con su nombre, peso y ranking.
     private static void MostrarCatalogo(List<PrototipoGalgo> listaCatalogo)
     {
-        Console.WriteLine($"CARRERA DE GALGOS | {Carrera.DistanciaMeta} m");
+        Console.WriteLine($"CARRERA DE GALGOS | {2000} m");
         Console.WriteLine();
         Console.WriteLine($"{"Ranking",7} | {"Nombre",-14} | {"Peso (kg)",9}");
 
@@ -119,47 +119,71 @@ internal static class Program
 }
 
 /*
-Análisis final (pendiente de completar con las pruebas de esta versión)
+Análisis final 
 
-Cómo apliqué Prototype:
-PrototipoGalgo es la clase abstracta que contiene el nombre, el peso y el ranking,
-y declara el método Clonar(). Galgo es el prototipo concreto que hereda de esa clase
-y sobrescribe Clonar(). CatalogoGalgos es el cliente del patrón: cuando selecciono un
-galgo por su ranking, busca el prototipo original y llama a Clonar().
+## 1. Aplicacion del patron Prototype e independencia de los clones
 
-El método crea un nuevo Galgo pasando this al constructor de copia privado. Ese
-constructor llama a base(original) para copiar el nombre, el peso y el ranking en
-PrototipoGalgo. El clon comienza con cero metros recorridos y sin puesto, tiempo ni
-velocidad registrados. Luego se agrega a la lista de participantes.
+Para aplicar el patron Prototype, cree una clase abstracta llamada "PrototipoGalgo", en la cual defini los atributos que van a tener 
+todos los prototipos del catalogo y el metodo abstracto "Clonar()". Luego, cree la clase concreta "Galgo", que hereda de clase PrototipoGlgo 
+e implementa el metodo clonar(). 
 
-Cada hilo recibe un galgo clonado distinto. Por eso los cambios en los datos de un
-participante no modifican los datos de los demás ni los galgos originales del catálogo.
+Cuando se selecciona un galgo mediante su ranking, se busca el galgo original dentro del catálogo y se realiza una clonacion mediante 
+el metodo "Clonar()". Este metodo de la clase "Galgo" utiliza un constructor privado que le pasa a la clase base "PrototipoGalgo" el galgo original 
+para copiar los datos y crear un nuevo objeto con los mismos datos del galgo original.
 
-Cómo coordiné la carrera:
-Antes de iniciar cada hilo se sortea una prioridad sin tener en cuenta el ranking.
-Cada hilo avisa que está preparado disminuyendo el contador y se queda esperando la
-señal de largada. Cuando el contador llega a cero, se inicia el cronómetro y se libera
-la señal común para que todos puedan empezar a correr.
+Asi cada galgo que participa en la carrera es un objeto clonado e independiente. Esto permite que cada hilo modifique los atributos de
+su propio galgo clonado, como la distancia recorrida, el tiempo total y la posicion de llegada, sin modificar los datos de los galgos originales 
+del catalogo ni los de los demás participantes.
 
-Durante la carrera se copia el progreso de los diez galgos aproximadamente cada 100 ms.
-Se usa el mismo lock para la copia y para actualizar el estado de los galgos, así la consola
-no lee datos mientras un hilo los modifica. Cuando un galgo llega a los 2.000 metros,
-se guarda su tiempo y su velocidad promedio y se le asigna el siguiente puesto dentro
-del lock, evitando puestos repetidos. Se mantiene visible su resultado mientras los demás corren.
 
-Cuando todos tienen un puesto de llegada, Join() espera a que terminen los hilos antes
-de devolver los resultados ordenados. El usuario puede decidir si desea ver esos resultados
-o finalizar la simulación.
 
-Comparación del ranking inicial, las prioridades y las posiciones de llegada:
-Pendiente de realizar seis carreras con los galgos del ranking 1 al 10 y comparar los
-resultados obtenidos en esta versión del trabajo final. El ranking no interviene en el
-sorteo de prioridades ni en los avances de los galgos.
+## 2. Coordinacion de la largada, actualizacion del progreso y registro de las posiciones de llegada
 
-Análisis de Thread.Priority:
-La prioridad es una indicación al sistema operativo para planificar la ejecución de los
-hilos. No garantiza que un hilo termine antes que otro. En esta simulación también
-intervienen el azar de los avances, los tiempos de espera y la planificación del sistema
-operativo. El análisis de si los galgos de mayor prioridad tendieron a llegar antes se
-completará a partir de los resultados de las nuevas pruebas.
+Para la carrera, cree un hilo para cada galgo participante y le asigne una prioridad de manera aleatoria, sin que influya su ranking inicial.
+
+Para coordinar la largada utilice un CountdownEvent y un ManualResetEventSlim. El countdownEvent funciona como un contador que arranca en 10 
+y por cada hilo que este preparado para correr disminuye 1. Mientras esperan a arrancar a correr, los hilos quedan esperando la señal de largada. Una vez que el 
+contador llega a cero, se inicia el cronometro y se libera la señal para que todos los galgos puedan comenzar la carrera.
+
+Durante la carrera, cada hilo actualiza la distancia recorrida de su galgo utilizando tiempos de espera y avances aleatorios para que sea mas realista la carrera. 
+Por otro lado, el hilo principal del programa obtiene y muestra el progreso de los diez galgos en la consola aproximadamente cada 100 milisegundos ya que tiene que esperar
+a que se libere el lock.
+
+Para evitar que varios hilos entren al mismo tiempo a partes críticas como la actualizacion de los datos y asignacion de puesto, utilice el "lock" que garantiza que 
+solamente un hilo a la vez pueda acceder a las partes criticas las cuales son protegidas por este lock. 
+
+Para obtener el progreso durante la carrera, realizo una copia de los galgos participantes para que los hilos de los galgos puedan seguir modificando sus datos
+mientras el hilo principal muestra las copias en la consola.
+
+Cuando un galgo llega a la meta, se registra su tiempo total, se calcula su velocidad promedio y se le asigna su posicion de llegada mediante
+una variable llamada cantidadFinalizados. Esta operacion tambien se realiza dentro del "lock" para evitar que dos galgos reciban la misma posicion.
+
+Finalmente, cuando todos los galgos terminan la carrera, utilizo el metodo "Join()" para asegurarme de que todos los hilos hayan finalizado su ejecución. Una vez que todos
+hayan terminado retorno uno lista con las posiciones de llegada de los galgos ordenadas de primero a ultimo.
+
+
+
+## 3. Comparacion del ranking inicial, la prioridad sorteada y la posicion de llegada
+
+Al analizar los resultados de varias carreras, se pudee observar que no existe una relacion directa entre el ranking inicial, la prioridad asignada y la posición de llegada.
+
+Por ejemplo, Vendaval, que esta en el tercer puesto del ranking inicial, termino primero con una prioridad BelowNormal. En cambio, Relampago, que esta en el primer puesto del
+ranking y tenia una prioridad AboveNormal, termino en la ultima posicion.
+
+Esto se debe a que el ranking inicial no interviene en el desarrollo de la carrera y que tanto los metros recorridos como los tiempos de espera de cada galgo se generan de 
+manera aleatoria. Por lo tanto, una mejor posicion en el ranking inicial o una mayor prioridad no garantizan una mejor posición de llegada.
+
+
+
+## 4. Analisis de la influencia de Thread.Priority
+
+A partir de los varios resultados de carreras, pude observar que los galgos con mayor prioridad no necesariamente terminaron antes que aquellos que tenían una prioridad menor.
+
+Esto se debe a que Thread.Priority es una indicación que se le da al sistema operativo para que la tenga en cuenta al momento de planificar la ejecución de los hilos, pero no garantiza 
+el orden en el que van a finalizar la carrera.
+
+Ademas, en la carrera intervenienen otros factores, como los tiempos de espera, los metros recorridos aleatoriamente y el acceso a las secciones criticas protegidas por el lock. Por lo que
+no existio una tendencia a que los galgos con mayor prioridad terminaran antes que los de menor prioridad.
+
+
 */
