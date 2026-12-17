@@ -8,9 +8,9 @@ public class Carrera
 {
     public const int DistanciaMeta = 2000;
 
-    private readonly ThreadPriority[] prioridades = Enum.GetValues<ThreadPriority>();
+    private readonly ThreadPriority[] prioridades = Enum.GetValues<ThreadPriority>(); // se crea una lista de prioridades para asignarlas aleatoriamente a cada galgo
     private readonly List<Galgo> participantesClonados;
-    private readonly object bloqueoCarrera = new();
+    private readonly object bloqueoCarrera = new(); 
     private readonly Stopwatch cronometro = new();
     private int cantidadFinalizados;
 
@@ -26,8 +26,8 @@ public class Carrera
     // Cuando termina la carrera devuelve los resultados ordenados por llegada
     public List<Galgo> Ejecutar()
     {
-        using var contador = new CountdownEvent(participantesClonados.Count);        // El contador comienza en 10 y cada hilo le descuenta uno cuando esta preparado
-        using var señalLargada = new ManualResetEventSlim(false);        // La señal comienza cerrada, los hilos esperan hasta que se de la largada para salir
+        var contador = new CountdownEvent(participantesClonados.Count);        // El contador comienza en 10 y cada hilo le descuenta uno cuando esta preparado
+        var señalLargada = new ManualResetEventSlim(false);        // La señal comienza cerrada, los hilos esperan hasta que se de la largada para salir
         var hilos = new List<Thread>();       
 
         try
@@ -84,7 +84,7 @@ public class Carrera
     {
         while (true)
         {
-            // Se usan tiempos de espera y avances aleatorios para una simulación rápida
+            // Se usan tiempos de espera y avances aleatorios para que simule una corrida realista
             Thread.Sleep(Random.Shared.Next(55, 96));
             int metros = Random.Shared.Next(20, 51);
           
@@ -96,6 +96,7 @@ public class Carrera
             {
                 galgo.DistanciaRecorrida = Math.Min(DistanciaMeta, galgo.DistanciaRecorrida + metros);
 
+                //si el galgo termino la carrera, se guardan los datos
                 if (galgo.DistanciaRecorrida == DistanciaMeta)
                 {
                     double tiempo = cronometro.Elapsed.TotalSeconds;

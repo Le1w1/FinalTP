@@ -43,8 +43,9 @@ public class CatalogoGalgos
         if (GalgosClonados.Any(g => g.Ranking == ranking))
             return "Ese galgo ya fue seleccionado.";
 
-        var clon = (Galgo)prototipo.Clonar();
+        var clon = (Galgo)prototipo.Clonar(); //se clona y se convierte en Galgo para poder acceder a sus propiedades específicos
         GalgosClonados.Add(clon);
+       
         return null;
     }
 }

@@ -31,7 +31,7 @@ internal static class Program
     // Permite seleccionar manualmente los diez galgos y clonarlos a medida que se eligen
     private static bool SeleccionarParticipantes(CatalogoGalgos catalogo)
     {
-        //cuando se eligieron los 10 galgos sa sale del while y devolvemos true
+        //Cuando se eligieron los 10 galgos sa sale del while y devolvemos true
         while (catalogo.GalgosClonados.Count < 10)
         {
             Console.Write($"Galgo {catalogo.GalgosClonados.Count + 1}/10 - Ranking: ");
@@ -53,27 +53,23 @@ internal static class Program
         return true;
     }
 
-    // Espera la confirmación del usuario antes de comenzar la carrera.
+    // Se espera la confirmación del usuario para comenzar la carrera
     private static bool ConfirmarLargada()
     {
-        Console.WriteLine("\nLos 10 galgos están listos. Presioná Enter para largar.");
-
+        Console.WriteLine("\nLos 10 galgos están listos. Presioná Enter para largar.")
         if (Console.ReadLine() == null)
             return false;
-
         if (!Console.IsOutputRedirected)
             Console.Clear();
-
         return true;
     }
 
-    // Después de terminar la carrera permite ver los resultados o finalizar la simulación.
+    // Al terminar la carrera se pueden ver los resultados o se finaliza la simulación
     private static bool ConsultarVerResultados()
     {
         Console.WriteLine("\nCARRERA FINALIZADA");
         Console.WriteLine("S - Ver resultados finales");
         Console.WriteLine("F - Finalizar simulación");
-
         while (true)
         {
             Console.Write("\nIngresá una opción (S/F): ");
