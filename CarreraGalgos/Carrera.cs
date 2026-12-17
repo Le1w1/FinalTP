@@ -13,14 +13,8 @@ public class Carrera
     private readonly object bloqueoCarrera = new(); 
     private readonly Stopwatch cronometro = new();
     private int cantidadFinalizados;
-
-    public Carrera(CatalogoGalgos catalogo)
-    {
-        participantesClonados = catalogo.GalgosClonados;
-
-        if (participantesClonados.Count != 10)
-            throw new ArgumentException("Se necesitan 10 participantes.");
-    }
+    public Carrera(CatalogoGalgos catalogo) => participantesClonados = catalogo.GalgosClonados;
+    
 
     // Crea un hilo para cada galgo, asigna la priorirdad a cada uno, sincroniza la largada y muestra el progreso
     // Cuando termina la carrera devuelve los resultados ordenados por llegada
@@ -109,17 +103,16 @@ public class Carrera
         }
     }
 
-    // Copia el estado de los diez galgos para poder mostrarlo sin mantener el lock al escribir
     private List<Galgo> ObtenerProgreso()
     {
-        // Se usa el mismo lock de Correr() para no leer datos mientras otro hilo los modifica
+        // Cuando ningun hilo esta actualizando datos, el hilo principal realiza una copia de los progresos para mostrarlo en la consola
         lock (bloqueoCarrera)
         {
             var progreso = new List<Galgo>();
 
-            foreach (Galgo galgo in participantesClonados)
+            foreach (var galgo in participantesClonados)
             {
-                Galgo copia = (Galgo)galgo.Clonar();
+                var copia = (Galgo)galgo.Clonar();
                 copia.DistanciaRecorrida = galgo.DistanciaRecorrida;
                 copia.Prioridad = galgo.Prioridad;
                 copia.PosicionLlegada = galgo.PosicionLlegada;

@@ -56,7 +56,7 @@ internal static class Program
     // Se espera la confirmación del usuario para comenzar la carrera
     private static bool ConfirmarLargada()
     {
-        Console.WriteLine("\nLos 10 galgos están listos. Presioná Enter para largar.")
+        Console.WriteLine("\nLos 10 galgos están listos. Presioná Enter para largar.");
         if (Console.ReadLine() == null)
             return false;
         if (!Console.IsOutputRedirected)
