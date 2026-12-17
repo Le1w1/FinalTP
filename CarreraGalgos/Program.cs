@@ -12,12 +12,12 @@ internal static class Program
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("es-AR");
 
         var catalogo = new CatalogoGalgos();
-        MostrarCatalogo(catalogo.GalgosSinClonar);
+        MostrarCatalogo(catalogo.GalgosOriginales);
 
         if (!SeleccionarParticipantes(catalogo))
             return;
 
-        if (!ConfirmarLargada())
+        if (!ConfirmarInicioCarrera())
             return;
         
         var carrera = new Carrera(catalogo);
@@ -53,10 +53,10 @@ internal static class Program
         return true;
     }
 
-    // Se espera la confirmación del usuario para comenzar la carrera
-    private static bool ConfirmarLargada()
+    // solicita la confirmación del usuario antes de iniciar la simulación.
+    private static bool ConfirmarInicioCarrera()
     {
-        Console.WriteLine("\nLos 10 galgos están seleccionados. Presioná Enter para arrancar la carrera.");
+        Console.WriteLine("\nLos 10 galgos están seleccionados. Presiona Enter para inciar la simulacion de la carrera.");
         if (Console.ReadLine() == null)
             return false;
         if (!Console.IsOutputRedirected)

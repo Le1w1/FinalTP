@@ -1,10 +1,10 @@
 namespace CarreraGalgos;
 
-// Contiene los galgos originales y los clones que van a participar en la carrera.
+// clase que contiene los galgos originales y los clones que van a participar en la carrera
 public class CatalogoGalgos
 {
-
-    public List<PrototipoGalgo> GalgosSinClonar { get; } = new()
+    //lista de los galgos originales del tipo PrototipoGalgo que solo contiene los galgos con sus atributos que no se van a modificar
+    public List<PrototipoGalgo> GalgosOriginales { get; } = new()
     {
         new Galgo("Relámpago", 31.8m, 1),
         new Galgo("Centella", 28.4m, 2),
@@ -28,24 +28,24 @@ public class CatalogoGalgos
         new Galgo("Meteoro", 32.0m, 20)
     };
 
-    //Se crea una lista para los galgos clonados
+    //lista de galgos clonados del tipo Galgo para poder acceder a los atributos que se van a ir actualizando durante la carrera.
     public List<Galgo> GalgosClonados { get; } = new();
 
 
-    // Busca el galgo orginial por su ranking, verifica que no esta repetido y agrega el clon.
+    // busca el galgo orginial por su ranking, verifica que no esta repetido y lo clona
     public string? ClonarGalgo(int ranking)
     {
-        PrototipoGalgo prototipo = GalgosSinClonar.FirstOrDefault(g => g.Ranking == ranking);
+        PrototipoGalgo prototipo = GalgosOriginales.FirstOrDefault(g => g.Ranking == ranking); //se obtiene un galgo original del cataladel tipo Galgo
 
         if (prototipo == null)
             return "El ranking debe corresponder a un galgo del catálogo.";
 
         if (GalgosClonados.Any(g => g.Ranking == ranking))
             return "Ese galgo ya fue seleccionado.";
-
-        var clon = (Galgo)prototipo.Clonar(); //se clona y se convierte en Galgo para poder acceder a sus propiedades específicos
+      
+        //se ejecuta el clonar de la clase Galgo, devuelve un objeto PrototipoGalgo que se lo castea a Galgo para poder acceder a sus propiedades específicos
+        var clon = (Galgo)prototipo.Clonar();
         GalgosClonados.Add(clon);
-       
         return null;
     }
 }
