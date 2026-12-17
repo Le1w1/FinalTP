@@ -122,7 +122,7 @@ public class Carrera
 
             foreach (Galgo galgo in participantesClonados)
             {
-                var copia = galgo.Clonar();
+                Galgo copia = (Galgo)galgo.Clonar();
                 copia.DistanciaRecorrida = galgo.DistanciaRecorrida;
                 copia.Prioridad = galgo.Prioridad;
                 copia.PosicionLlegada = galgo.PosicionLlegada;
