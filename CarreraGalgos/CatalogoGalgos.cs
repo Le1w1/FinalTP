@@ -29,6 +29,7 @@ public class CatalogoGalgos
         new Galgo("Meteoro", 32.0m, 20)
     };
 
+    //Se crea una lista para los galgos clonados
     public List<Galgo> GalgosClonados { get; } = new();
 
     // Busca el galgo por su ranking, verifica que no esté repetido y agrega el clon.

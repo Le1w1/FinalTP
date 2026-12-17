@@ -91,7 +91,10 @@ public class Carrera
             // Se usan tiempos de espera y avances aleatorios para una simulación rápida.
             Thread.Sleep(Random.Shared.Next(55, 96));
             int metros = Random.Shared.Next(20, 51);
-
+          
+            // Thread.Sleep(Random.Shared.Next(180, 221));      //Para que sea la simulacion con tiempos reales, usar estas dos lineas
+            //  int metros = Random.Shared.Next(2, 6);
+          
             // Solo un hilo a la vez puede actualizar los datos o asignar un puesto.
             lock (bloqueoCarrera)
             {
