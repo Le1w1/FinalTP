@@ -1,0 +1,54 @@
+namespace CarreraGalgos;
+
+// Contiene los galgos originales y los clones que van a participar en la carrera.
+public class CatalogoGalgos
+{
+    public const int CantidadParticipantes = 10;
+
+    public List<Galgo> GalgosSinClonar { get; } = new()
+    {
+        new Galgo("Relámpago", 31.8m, 1),
+        new Galgo("Centella", 28.4m, 2),
+        new Galgo("Vendaval", 32.2m, 3),
+        new Galgo("Flecha", 27.9m, 4),
+        new Galgo("Huracán", 33.1m, 5),
+        new Galgo("Sombra", 29.6m, 6),
+        new Galgo("Trueno", 34.0m, 7),
+        new Galgo("Brisa", 26.8m, 8),
+        new Galgo("Cometa", 30.5m, 9),
+        new Galgo("Rayo", 31.2m, 10),
+        new Galgo("Aurora", 28.1m, 11),
+        new Galgo("Vértigo", 32.6m, 12),
+        new Galgo("Eclipse", 30.9m, 13),
+        new Galgo("Tormenta", 29.3m, 14),
+        new Galgo("Fénix", 33.4m, 15),
+        new Galgo("Niebla", 27.5m, 16),
+        new Galgo("Zafiro", 30.1m, 17),
+        new Galgo("Ícaro", 31.6m, 18),
+        new Galgo("Duna", 26.9m, 19),
+        new Galgo("Meteoro", 32.0m, 20)
+    };
+
+    public List<Galgo> GalgosClonados { get; } = new();
+
+    // Busca el galgo por su ranking, verifica que no esté repetido y agrega el clon.
+    // Devuelve null si la selección fue correcta o un mensaje si hubo un error.
+    public string? ClonarGalgo(int ranking)
+    {
+        if (GalgosClonados.Count == CantidadParticipantes)
+            return "Ya se seleccionaron los diez galgos.";
+
+        Galgo? galgo = GalgosSinClonar.FirstOrDefault(g => g.Ranking == ranking);
+
+        if (galgo == null)
+            return "El ranking debe corresponder a un galgo del catálogo.";
+
+        if (GalgosClonados.Any(g => g.Ranking == ranking))
+            return "Ese galgo ya fue seleccionado.";
+
+        IPrototype prototipo = galgo;
+        GalgosClonados.Add(prototipo.Clonar());
+
+        return null;
+    }
+}
