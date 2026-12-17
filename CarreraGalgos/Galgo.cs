@@ -11,14 +11,13 @@ public class Galgo : PrototipoGalgo
     public double? TiempoTotalSegundos { get; set; }
     public double? VelocidadPromedio { get; set; }
 
-    // Constructor para crear el galgo original del catálogo.
-    public Galgo(string nombre, decimal pesoKg, int ranking)
-        : base(nombre, pesoKg, ranking)
+    // Constructor para el galgo original del catálogo
+    public Galgo(string nombre, decimal pesoKg, int ranking) : base(nombre, pesoKg, ranking)
     {
     }
 
-    // Constructor de copia: conserva los datos del original.
-    // Los datos de la carrera se inicializan con sus valores iniciales.
+    // Constructor que le pasa a la clase base el galgo original para copiar sus datos.
+    // se utilza para crear un clon a partir del galgo original.
     private Galgo(Galgo original) : base(original)
     {
     }
