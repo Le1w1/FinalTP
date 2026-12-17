@@ -16,7 +16,7 @@ public class Galgo : IPrototype
     public double? TiempoTotalSegundos { get; set; }
     public double? VelocidadPromedio { get; set; }
 
-    // Constructor para crear el galgo del catálogo y sus clones.
+    // Constructor para crear el galgo original del catálogo.
     public Galgo(string nombre, decimal pesoKg, int ranking)
     {
         Nombre = nombre;
@@ -24,9 +24,18 @@ public class Galgo : IPrototype
         Ranking = ranking;
     }
 
-    // Se crea un nuevo galgo con los datos del prototipo, sin datos de carrera.
+    // Constructor de copia: conserva los datos del original.
+    // Los datos de la carrera se inicializan con sus valores iniciales.
+    private Galgo(Galgo original)
+    {
+        Ranking = original.Ranking;
+        Nombre = original.Nombre;
+        PesoKg = original.PesoKg;
+    }
+
+    // Se crea un nuevo galgo pasando el galgo actual al constructor de copia.
     public Galgo Clonar()
     {
-        return new Galgo(Nombre, PesoKg, Ranking);
+        return new Galgo(this);
     }
 }
