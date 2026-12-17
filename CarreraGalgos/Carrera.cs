@@ -108,9 +108,9 @@ public class Carrera
         {
             var progreso = new List<Galgo>();
 
+            //copia los estados de cada galgo para mostrarlos en pantalla sin que se esten modificando mientras se muestran
             foreach (var galgo in participantesClonados)
             {
-                //se clona el 
                 var copia = (Galgo)galgo.Clonar();
                 copia.DistanciaRecorrida = galgo.DistanciaRecorrida;
                 copia.Prioridad = galgo.Prioridad;
@@ -119,7 +119,6 @@ public class Carrera
                 copia.VelocidadPromedio = galgo.VelocidadPromedio;
                 progreso.Add(copia);
             }
-
             return progreso;
         }
     }
