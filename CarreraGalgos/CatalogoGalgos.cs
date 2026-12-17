@@ -5,7 +5,7 @@ public class CatalogoGalgos
 {
     public const int CantidadParticipantes = 10;
 
-    public List<Galgo> GalgosSinClonar { get; } = new()
+    public List<PrototipoGalgo> GalgosSinClonar { get; } = new()
     {
         new Galgo("Relámpago", 31.8m, 1),
         new Galgo("Centella", 28.4m, 2),
@@ -39,16 +39,16 @@ public class CatalogoGalgos
         if (GalgosClonados.Count == CantidadParticipantes)
             return "Ya se seleccionaron los diez galgos.";
 
-        Galgo? galgo = GalgosSinClonar.FirstOrDefault(g => g.Ranking == ranking);
+        PrototipoGalgo? prototipo = GalgosSinClonar.FirstOrDefault(g => g.Ranking == ranking);
 
-        if (galgo == null)
+        if (prototipo == null)
             return "El ranking debe corresponder a un galgo del catálogo.";
 
         if (GalgosClonados.Any(g => g.Ranking == ranking))
             return "Ese galgo ya fue seleccionado.";
 
-        IPrototype prototipo = galgo;
-        GalgosClonados.Add(prototipo.Clonar());
+        Galgo clon = (Galgo)prototipo.Clonar();
+        GalgosClonados.Add(clon);
 
         return null;
     }
