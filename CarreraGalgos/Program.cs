@@ -3,12 +3,12 @@ using System.Text;
 
 namespace CarreraGalgos;
 
-// Interactúa con el usuario y coordina las distintas etapas del programa.
 internal static class Program
 {
+    
     private static void Main()
     {
-        Console.OutputEncoding = Encoding.UTF8;
+        Console.OutputEncoding = Encoding.UTF8; // se utiliza para mostrar caracteres especiales como el símbolo de grados en la consola
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("es-AR");
 
         var catalogo = new CatalogoGalgos();
@@ -19,7 +19,7 @@ internal static class Program
 
         if (!ConfirmarLargada())
             return;
-
+        
         var carrera = new Carrera(catalogo);
         List<Galgo> resultados = carrera.Ejecutar();
 
@@ -28,10 +28,11 @@ internal static class Program
             MostrarResultados(resultados);
     }
 
-    // Permite seleccionar manualmente los diez galgos y clonarlos a medida que se eligen.
+    // Permite seleccionar manualmente los diez galgos y clonarlos a medida que se eligen
     private static bool SeleccionarParticipantes(CatalogoGalgos catalogo)
     {
-        while (catalogo.GalgosClonados.Count < CatalogoGalgos.CantidadParticipantes)
+        //cuando se eligieron los 10 galgos sa sale del while y devolvemos true
+        while (catalogo.GalgosClonados.Count < 10)
         {
             Console.Write($"Galgo {catalogo.GalgosClonados.Count + 1}/10 - Ranking: ");
             string? entrada = Console.ReadLine();

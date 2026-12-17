@@ -7,10 +7,9 @@ public abstract class PrototipoGalgo
     public string Nombre { get; }
     public decimal PesoKg { get; }
     
-    // Cada clase que hereda de PrototipoGalgo define como se utiliza la clonacion
     public abstract PrototipoGalgo Clonar();
 
-    // el Constructor para crear el prototipo original del catálogo.
+    // el constructor para crear el prototipo original del catálogo.
     protected PrototipoGalgo(string nombre, decimal pesoKg, int ranking)
     {
         Nombre = nombre;
@@ -18,7 +17,7 @@ public abstract class PrototipoGalgo
         Ranking = ranking;
     }
 
-    // Constructor de copia: conserva los datos del prototipo original.
+    // este constructor se encarga de copiar los datos del prototipo original al clon
     protected PrototipoGalgo(PrototipoGalgo original)
     {
         Ranking = original.Ranking;

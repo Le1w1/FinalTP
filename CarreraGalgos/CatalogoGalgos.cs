@@ -3,7 +3,6 @@ namespace CarreraGalgos;
 // Contiene los galgos originales y los clones que van a participar en la carrera.
 public class CatalogoGalgos
 {
-    public const int CantidadParticipantes = 10;
 
     public List<PrototipoGalgo> GalgosSinClonar { get; } = new()
     {
@@ -32,14 +31,11 @@ public class CatalogoGalgos
     //Se crea una lista para los galgos clonados
     public List<Galgo> GalgosClonados { get; } = new();
 
-    // Busca el galgo por su ranking, verifica que no esté repetido y agrega el clon.
-    // Devuelve null si la selección fue correcta o un mensaje si hubo un error.
+
+    // Busca el galgo orginial por su ranking, verifica que no esta repetido y agrega el clon.
     public string? ClonarGalgo(int ranking)
     {
-        if (GalgosClonados.Count == CantidadParticipantes)
-            return "Ya se seleccionaron los diez galgos.";
-
-        PrototipoGalgo? prototipo = GalgosSinClonar.FirstOrDefault(g => g.Ranking == ranking);
+        var prototipo = GalgosSinClonar.FirstOrDefault(g => g.Ranking == ranking);
 
         if (prototipo == null)
             return "El ranking debe corresponder a un galgo del catálogo.";
@@ -47,9 +43,8 @@ public class CatalogoGalgos
         if (GalgosClonados.Any(g => g.Ranking == ranking))
             return "Ese galgo ya fue seleccionado.";
 
-        Galgo clon = (Galgo)prototipo.Clonar();
+        var clon = (Galgo)prototipo.Clonar();
         GalgosClonados.Add(clon);
-
         return null;
     }
 }

@@ -3,7 +3,7 @@ using System.Text;
 
 namespace CarreraGalgos;
 
-// Clase encargada de coordinar los hilos, la largada y el progreso de la carrera.
+// Clase encargada de coordinar los hilos, la largada y el progreso de la carrera
 public class Carrera
 {
     public const int DistanciaMeta = 2000;
@@ -18,31 +18,28 @@ public class Carrera
     {
         participantesClonados = catalogo.GalgosClonados;
 
-        if (participantesClonados.Count != CatalogoGalgos.CantidadParticipantes)
+        if (participantesClonados.Count != 10)
             throw new ArgumentException("Se necesitan 10 participantes.");
     }
 
-    // Crea un hilo para cada galgo, sincroniza la largada y muestra el progreso.
-    // Cuando termina la carrera devuelve los resultados ordenados por llegada.
+    // Crea un hilo para cada galgo, asigna la priorirdad a cada uno, sincroniza la largada y muestra el progreso
+    // Cuando termina la carrera devuelve los resultados ordenados por llegada
     public List<Galgo> Ejecutar()
     {
-        // El contador comienza en 10 y cada hilo le descuenta uno cuando está preparado.
-        using var contador = new CountdownEvent(participantesClonados.Count);
-        // La señal comienza cerrada, los hilos esperan hasta que se dé la largada.
-        using var señalLargada = new ManualResetEventSlim(false);
-        var hilos = new List<Thread>();
+        using var contador = new CountdownEvent(participantesClonados.Count);        // El contador comienza en 10 y cada hilo le descuenta uno cuando esta preparado
+        using var señalLargada = new ManualResetEventSlim(false);        // La señal comienza cerrada, los hilos esperan hasta que se de la largada para salir
+        var hilos = new List<Thread>();       
 
         try
         {
             foreach (Galgo galgo in participantesClonados)
             {
-                // Se sortea una prioridad para cada galgo sin tener en cuenta su ranking.
-                galgo.Prioridad = prioridades[Random.Shared.Next(prioridades.Length)];
+                galgo.Prioridad = prioridades[Random.Shared.Next(prioridades.Length)];      // Se sortea una prioridad para cada galgo sin tener en cuenta su ranking
 
-                // Cada hilo recibe su propio galgo clonado.
+                // Cada hilo recibe su propio galgo clonado para correr
                 var hilo = new Thread(() =>
                 {
-                    contador.Signal(); // El hilo avisa que está preparado.
+                    contador.Signal(); // se resta 1 al contador indicando que el hilo ya esta listo para largar, cuando llega a cero el hilo principal da la señal de largada
                     señalLargada.Wait(); // Espera la señal de largada.
 
                     if (cronometro.IsRunning)
@@ -52,50 +49,49 @@ public class Carrera
                 });
 
                 hilo.Priority = galgo.Prioridad;
-                hilo.Start(); // El hilo ejecuta su bloque y queda esperando la largada.
-                hilos.Add(hilo);
+                hilo.Start(); // El hilo ejecuta su bloque y queda esperando la largada
+                hilos.Add(hilo);// Se guarda el hilo en la lista para poder esperar a que todos los galgos terminen su carrera antes de finalizar la carrera
             }
-
-            contador.Wait(); // El hilo principal espera a que el contador llegue a cero.
-            cronometro.Start(); // Se empieza a medir el tiempo desde la largada común.
-            señalLargada.Set(); // Se libera a todos los participantes.
+            contador.Wait();    // El hilo principal espera a que el contador llegue a cero, cuando llega a cero se inicia el cronometro
+            cronometro.Start(); // Se empieza a medir el tiempo desde la largada común
+            señalLargada.Set(); // Se da la señal de largada, todos los hilos comienzan a correr al mismo tiempo
 
             while (true)
             {
-                List<Galgo> progreso = ObtenerProgreso();
+                var progreso = ObtenerProgreso();  // Se copian los estados de los galgos para mostrarlos en la consola
                 MostrarProgreso(progreso);
 
-                // El último tablero también se muestra, con los diez galgos finalizados.
-                if (progreso.All(g => g.PosicionLlegada.HasValue))
+                if (progreso.All(g => g.PosicionLlegada.HasValue))  // cuando terminan todos los galgos, se ordena la lista por posición de llegada y se devuelve como resultado de la carrera
+                {
                     return progreso.OrderBy(g => g.PosicionLlegada).ToList();
-
-                Thread.Sleep(100); // Se actualiza el tablero cada 100 ms aproximadamente.
+                }
+                Thread.Sleep(100); // Se actualiza el tablero cada 100 ms
             }
         }
-        finally
+        finally // el finally lo usamos por si ocurre un error antes de la largada, para que los hilos no queden bloqueados esperando la señal de largada y se liberen correctamente
         {
-            señalLargada.Set(); // Si hubo un error antes de largar, libera los hilos en espera.
+            señalLargada.Set(); // Si hubo un error antes de largar, libera los hilos en espera
 
             foreach (Thread hilo in hilos)
-                hilo.Join(); // Espera a que termine cada hilo antes de salir del método.
+                hilo.Join(); // Espera a que termine cada hilo antes de salir del método
 
             cronometro.Stop();
         }
     }
 
-    // Cada hilo ejecuta este método para actualizar el avance de su galgo.
+    // Cada hilo ejecuta este método para actualizar el avance de su galgo
     private void Correr(Galgo galgo)
     {
         while (true)
         {
-            // Se usan tiempos de espera y avances aleatorios para una simulación rápida.
+            // Se usan tiempos de espera y avances aleatorios para una simulación rápida
             Thread.Sleep(Random.Shared.Next(55, 96));
             int metros = Random.Shared.Next(20, 51);
           
             // Thread.Sleep(Random.Shared.Next(180, 221));      //Para que sea la simulacion con tiempos reales, usar estas dos lineas
             //  int metros = Random.Shared.Next(2, 6);
           
-            // Solo un hilo a la vez puede actualizar los datos o asignar un puesto.
+            // Solo un hilo a la vez puede actualizar los datos o asignar un puesto
             lock (bloqueoCarrera)
             {
                 galgo.DistanciaRecorrida = Math.Min(DistanciaMeta, galgo.DistanciaRecorrida + metros);
@@ -112,10 +108,10 @@ public class Carrera
         }
     }
 
-    // Copia el estado de los diez galgos para poder mostrarlo sin mantener el lock al escribir.
+    // Copia el estado de los diez galgos para poder mostrarlo sin mantener el lock al escribir
     private List<Galgo> ObtenerProgreso()
     {
-        // Se usa el mismo lock de Correr() para no leer datos mientras otro hilo los modifica.
+        // Se usa el mismo lock de Correr() para no leer datos mientras otro hilo los modifica
         lock (bloqueoCarrera)
         {
             var progreso = new List<Galgo>();
@@ -135,7 +131,7 @@ public class Carrera
         }
     }
 
-    // Muestra el ranking inicial, el nombre, la distancia y el progreso de cada galgo.
+    // Muestra el ranking inicial, el nombre, la distancia y el progreso de cada galgo
     private void MostrarProgreso(List<Galgo> progreso)
     {
         if (!Console.IsOutputRedirected)
@@ -158,7 +154,6 @@ public class Carrera
 
             tablero.AppendLine($"{galgo.Ranking,7} | {galgo.Nombre,-16} | [{barra}] | {galgo.DistanciaRecorrida,8} m | {estado,-18}");
         }
-
         Console.Write(tablero.ToString());
     }
 }
