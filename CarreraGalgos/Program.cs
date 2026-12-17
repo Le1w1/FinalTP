@@ -55,7 +55,7 @@ internal static class Program
     // solicita la confirmación del usuario antes de iniciar la simulación.
     private static bool ConfirmarInicioCarrera()
     {
-        Console.WriteLine("\nLos 10 galgos están seleccionados. Presiona Enter para inciar la simulacion de la carrera.");
+        Console.WriteLine("\nLos 10 galgos están seleccionados. Presiona Enter para iniciar la simulacion de la carrera.");
         if (Console.ReadLine() == null)
             return false;
         if (!Console.IsOutputRedirected)
@@ -63,7 +63,7 @@ internal static class Program
         return true;
     }
 
-    // Al terminar la carrera se pueden ver los resultados o se finaliza la simulación
+    // al terminar la carrera se pueden ver los resultados o se finaliza la simulación
     private static bool ConsultarVerResultados()
     {
         Console.WriteLine("\nCARRERA FINALIZADA");
@@ -90,7 +90,7 @@ internal static class Program
         }
     }
 
-    // Muestra los 20 galgos originales con su nombre, peso y ranking.
+    // muestra los 20 galgos originales con su nombre, peso y ranking
     private static void MostrarCatalogo(List<PrototipoGalgo> listaCatalogo)
     {
         Console.WriteLine($"CARRERA DE GALGOS | {2000} m");
@@ -103,7 +103,7 @@ internal static class Program
         Console.WriteLine("\nElegí 10 galgos distintos ingresando su ranking.");
     }
 
-    // Muestra el resultado de cada galgo en orden de llegada.
+    // muestra el resultado de cada galgo en orden de llegada
     private static void MostrarResultados(List<Galgo> resultados)
     {
         Console.WriteLine("\nRANKING DE LA CARRERA");
@@ -116,6 +116,7 @@ internal static class Program
         }
     }
 }
+
 
 /*
 Análisis final 
@@ -164,25 +165,30 @@ hayan terminado retorno uno lista con las posiciones de llegada de los galgos or
 
 ## 3. Comparacion del ranking inicial, la prioridad sorteada y la posicion de llegada
 
-Al analizar los resultados de varias carreras, se pudee observar que no existe una relacion directa entre el ranking inicial, la prioridad asignada y la posición de llegada.
+Al comparar los resultados de varias carreras, pude observar que los galgos obtuvieron diferentes posiciones de llegada independientemente de su ranking 
+inicial y que una mayor prioridad no siempre influyo en una mejor posición.
 
-Por ejemplo, Vendaval, que esta en el tercer puesto del ranking inicial, termino primero con una prioridad BelowNormal. En cambio, Relampago, que esta en el primer puesto del
-ranking y tenia una prioridad AboveNormal, termino en la ultima posicion.
+Por ejemplo, en una carrera, Vendaval, que ocupa el tercer puesto del ranking inicial, termino primero con una prioridad BelowNormal. En cambio, Relámpago,
+que ocupa el primer puesto del ranking y tenía una prioridad AboveNormal, termino en la ultima posicion.
 
-Esto se debe a que el ranking inicial no interviene en el desarrollo de la carrera y que tanto los metros recorridos como los tiempos de espera de cada galgo se generan de 
-manera aleatoria. Por lo tanto, una mejor posicion en el ranking inicial o una mayor prioridad no garantizan una mejor posición de llegada.
+En otra carrera, Trueno termino primero con una prioridad Lowest y un ranking inicial de 7, a pesar de que había cinco galgos con prioridad Highest. Además, 
+Vendaval pasó de terminar primero en la primera carrera a terminar último en la segunda.
+
+A partir de estos resultados, puedo observar que no existe un orden de llegada determinado por el ranking inicial ni por la prioridad asignada.
 
 
 
 ## 4. Analisis de la influencia de Thread.Priority
 
-A partir de los varios resultados de carreras, pude observar que los galgos con mayor prioridad no necesariamente terminaron antes que aquellos que tenían una prioridad menor.
+Thread.Priority permite establecer la prioridad de un hilo para que el sistema operativo la tenga en cuenta al momento de planificar su ejecución. Sin embargo, esto no 
+garantiza que un hilo con mayor prioridad se ejecute siempre antes que uno con menor prioridad.
 
-Esto se debe a que Thread.Priority es una indicación que se le da al sistema operativo para que la tenga en cuenta al momento de planificar la ejecución de los hilos, pero no garantiza 
-el orden en el que van a finalizar la carrera.
+En nuestra simulación, los hilos pasan gran parte de su ejecución esperando mediante Thread.Sleep(), por lo que durante ese tiempo no pueden aprovechar la prioridad
+asignada. Además, tanto los tiempos de espera como los metros recorridos se generan de manera aleatoria en cada iteración.
 
-Ademas, en la carrera intervenienen otros factores, como los tiempos de espera, los metros recorridos aleatoriamente y el acceso a las secciones criticas protegidas por el lock. Por lo que
-no existio una tendencia a que los galgos con mayor prioridad terminaran antes que los de menor prioridad.
+Otro factor que interviene es el acceso a las secciones críticas protegidas por el lock, ya que un hilo con mayor prioridad también puede tener que esperar a que otro hilo libere el bloqueo.
 
+Por estos motivos, la influencia de Thread.Priority sobre los resultados de la carrera esta limitada por otros factores que intervienen en la simulacion. Para 
+analizar su influencia de manera mas precisa, seria necesario realizar pruebas eliminando estos factores aleatorios y utilizando la misma carga de procesamiento para cada hilos.
 
 */

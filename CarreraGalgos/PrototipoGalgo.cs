@@ -1,13 +1,12 @@
 namespace CarreraGalgos;
 
-// Clase abstracta que contiene los datos comunes del prototipo y define el método de clonación.
+// Clase abstracta que contiene los datos basicos del galgo y define el método de clonación.
 public abstract class PrototipoGalgo
 {
     public int Ranking { get; }
     public string Nombre { get; }
     public decimal PesoKg { get; }
     
-    public abstract PrototipoGalgo Clonar();
 
     // son constructores protected porque solo las clases que heredan de PrototipoGalgo pueden acceder a ellos.
     
@@ -20,8 +19,6 @@ public abstract class PrototipoGalgo
     }
 
 
-
-
     // este constructor recibe por parametro el galgo original para inicializar sus datos en el nuevo Galgo clonado
     protected PrototipoGalgo(PrototipoGalgo original)
     {
@@ -29,4 +26,6 @@ public abstract class PrototipoGalgo
         Nombre = original.Nombre;
         PesoKg = original.PesoKg;
     }
+
+    public abstract PrototipoGalgo Clonar();
 }

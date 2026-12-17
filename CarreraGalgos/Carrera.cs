@@ -3,7 +3,7 @@ using System.Text;
 
 namespace CarreraGalgos;
 
-// Clase encargada de coordinar los hilos, la largada y el progreso de la carrera
+// clase encargada de coordinar los hilos, la largada y el progreso de la carrera
 public class Carrera
 {
     private readonly ThreadPriority[] prioridades = Enum.GetValues<ThreadPriority>(); // array de prioridades donde cada indice tiene una prioridad asignada
@@ -46,7 +46,7 @@ public class Carrera
             }
             contador.Wait();    // el hilo principal espera a que el contador llegue a cero, cuando llega a cero se inicia el cronometro
             cronometro.Start(); // se empieza a medir el tiempo de la carrera
-            señalLargada.Set(); // el hilo principal da la señal de largada, todos los hilos comienzan a correr al mismo tiempo
+            señalLargada.Set(); // el hilo principal da la señal de largada, todos los hilos pueden empezar a correr a correr al mismo tiempo
 
             while (true)
             {

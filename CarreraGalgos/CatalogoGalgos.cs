@@ -32,10 +32,10 @@ public class CatalogoGalgos
     public List<Galgo> GalgosClonados { get; } = new();
 
 
-    // busca el galgo orginial por su ranking, verifica que no esta repetido y lo clona
+    // busca el galgo orginial por su ranking, verifica que no esta repetido y lo clona. Si todo anduvo bien devuelve null, sino devuelve un mensaje de error.
     public string? ClonarGalgo(int ranking)
     {
-        PrototipoGalgo prototipo = GalgosOriginales.FirstOrDefault(g => g.Ranking == ranking); //se obtiene un galgo original de la lista de GalgosOriginales del tipo Galgo
+        PrototipoGalgo? prototipo = GalgosOriginales.FirstOrDefault(g => g.Ranking == ranking); //se obtiene un galgo original de la lista de GalgosOriginales del tipo Galgo
 
         if (prototipo == null)
             return "El ranking debe corresponder a un galgo del catálogo.";

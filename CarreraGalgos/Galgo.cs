@@ -16,16 +16,10 @@ public class Galgo : PrototipoGalgo
 
 
 
-
-
     // Constructor que le pasa a la clase base el galgo original por parametro asi le asigna los valores al galgo clonado.
     private Galgo(Galgo original) : base(original)
     {
-        DistanciaRecorrida = 0;
-        Prioridad = ThreadPriority.Lowest;
-        PosicionLlegada = null;
-        TiempoTotalSegundos = 0;
-        VelocidadPromedio = 0;
+       //todas las propiedades de la clase galgo se inicializa con valores ceros o nulos al clonarse
     }
 
     public override PrototipoGalgo Clonar()
