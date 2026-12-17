@@ -49,7 +49,6 @@ internal static class Program
             string? error = catalogo.ClonarGalgo(ranking);
             Console.WriteLine(error ?? $"Seleccionado: {catalogo.GalgosClonados[^1].Nombre}");
         }
-
         return true;
     }
 

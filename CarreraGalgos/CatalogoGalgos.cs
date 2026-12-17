@@ -35,15 +35,16 @@ public class CatalogoGalgos
     // busca el galgo orginial por su ranking, verifica que no esta repetido y lo clona
     public string? ClonarGalgo(int ranking)
     {
-        PrototipoGalgo prototipo = GalgosOriginales.FirstOrDefault(g => g.Ranking == ranking); //se obtiene un galgo original del cataladel tipo Galgo
+        PrototipoGalgo prototipo = GalgosOriginales.FirstOrDefault(g => g.Ranking == ranking); //se obtiene un galgo original de la lista de GalgosOriginales del tipo Galgo
 
         if (prototipo == null)
             return "El ranking debe corresponder a un galgo del catálogo.";
 
         if (GalgosClonados.Any(g => g.Ranking == ranking))
             return "Ese galgo ya fue seleccionado.";
-      
-        //se ejecuta el clonar de la clase Galgo, devuelve un objeto PrototipoGalgo que se lo castea a Galgo para poder acceder a sus propiedades específicos
+
+        //el prototipo es tipo Galgo, por lo que se ejecuta el clonar sobreescrito en la clase Galgo, devolviendo un objeto PrototipoGalgo que se lo castea a Galgo para
+        //poder acceder a sus propiedades específicos y poder guardarlo en la lista de GalgosClonados
         var clon = (Galgo)prototipo.Clonar();
         GalgosClonados.Add(clon);
         return null;
