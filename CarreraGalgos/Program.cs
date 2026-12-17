@@ -95,13 +95,13 @@ internal static class Program
     }
 
     // Muestra los 20 galgos originales con su nombre, peso y ranking.
-    private static void MostrarCatalogo(List<Galgo> listaCatalogo)
+    private static void MostrarCatalogo(List<PrototipoGalgo> listaCatalogo)
     {
         Console.WriteLine($"CARRERA DE GALGOS | {Carrera.DistanciaMeta} m");
         Console.WriteLine();
         Console.WriteLine($"{"Ranking",7} | {"Nombre",-14} | {"Peso (kg)",9}");
 
-        foreach (Galgo galgo in listaCatalogo)
+        foreach (PrototipoGalgo galgo in listaCatalogo)
             Console.WriteLine($"{galgo.Ranking,7} | {galgo.Nombre,-14} | {galgo.PesoKg,9:F1}");
 
         Console.WriteLine("\nElegí 10 galgos distintos ingresando su ranking.");
@@ -125,10 +125,15 @@ internal static class Program
 Análisis final (pendiente de completar con las pruebas de esta versión)
 
 Cómo apliqué Prototype:
-Cuando se selecciona un galgo por su ranking, CatalogoGalgos busca el original en la lista
-del catálogo y llama a Clonar() mediante la interfaz IPrototype. El método crea un nuevo
-objeto con el mismo nombre, peso y ranking del galgo original. El clon comienza con cero
-metros recorridos y sin puesto, tiempo ni velocidad registrados.
+PrototipoGalgo es la clase abstracta que contiene el nombre, el peso y el ranking,
+y declara el método Clonar(). Galgo es el prototipo concreto que hereda de esa clase
+y sobrescribe Clonar(). CatalogoGalgos es el cliente del patrón: cuando selecciono un
+galgo por su ranking, busca el prototipo original y llama a Clonar().
+
+El método crea un nuevo Galgo pasando this al constructor de copia privado. Ese
+constructor llama a base(original) para copiar el nombre, el peso y el ranking en
+PrototipoGalgo. El clon comienza con cero metros recorridos y sin puesto, tiempo ni
+velocidad registrados. Luego se agrega a la lista de participantes.
 
 Cada hilo recibe un galgo clonado distinto. Por eso los cambios en los datos de un
 participante no modifican los datos de los demás ni los galgos originales del catálogo.
